@@ -2,5 +2,8 @@
 using RestaurantReservation;
 Console.WriteLine("Hello, World!");
 
-var tests = new DemoTest(new ());
-await tests.Test();
+var crudTests = new DemoTest(new ());
+var methodTests = new MethodTest();
+
+await crudTests.Test();
+await methodTests.Test();
