@@ -16,6 +16,8 @@ public class RestaurantReservationContext: DbContext
   public DbSet<OrderItem> OrderItems { get; set; }
   public DbSet<Order> Orders { get; set; }
 
+  public DbSet<ReservationDetail> ReservationDetails { get; set; }
+
   public SeedData InitialData { get; init; } = new ();
 
   protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -35,7 +37,12 @@ public class RestaurantReservationContext: DbContext
     modelBuilder.Entity<MenuItem>().HasData(InitialData.MenuItems);
     modelBuilder.Entity<Table>().HasData(InitialData.Tables);
     modelBuilder.Entity<OrderItem>().HasData(InitialData.OrderItems);
-    modelBuilder.Entity<Order>().HasData(InitialData.Orders);      
+    modelBuilder.Entity<Order>().HasData(InitialData.Orders);
+
+        modelBuilder.Entity<ReservationDetail>()
+      .ToView("ReservationDetails")
+      .HasNoKey();
+
   }
 
 }

@@ -49,5 +49,17 @@ public async Task CreateAsync(Reservation entity)
   {
     return await _context.Reservations.Where(r => r.CustomerId == customerId).ToListAsync();
   }
+
+  public async Task<IEnumerable<ReservationDetail>> GetReservationDetailsForEmployee(Guid employeeId)
+  {
+    return await _context.ReservationDetails
+      .Join(_context.Employees,
+        rd => rd.RestaurantId,
+        e => e.RestaurantId,
+        (rd, e) => new { rd, e })
+      .Where(join => join.e.EmployeeId == employeeId)
+      .Select(join => join.rd)
+      .ToListAsync();
+  }
 }
 
