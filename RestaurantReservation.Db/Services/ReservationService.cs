@@ -1,0 +1,44 @@
+using Microsoft.EntityFrameworkCore;
+using RestaurantReservation.Db.Interfaces;
+using RestaurantReservation.Db.Models;
+
+namespace RestaurantReservation.Db.Services;
+
+public class ReservationService(RestaurantReservationContext context): IService<Reservation>
+{
+  private RestaurantReservationContext _context = context;
+
+
+public async Task CreateAsync(Reservation entity)
+  {
+    _context.Reservations.Add(entity);
+    await _context.SaveChangesAsync();
+  }
+
+  public async Task<Reservation?> GetByIdAsync(Guid id)
+  {
+    return await _context.Reservations.FindAsync(id);
+  }
+
+  public async Task<IEnumerable<Reservation>> GetAllAsync()
+  {
+    return await _context.Reservations.ToListAsync();
+  }
+
+  public async Task UpdateAsync(Reservation entity)
+  {
+    _context.Reservations.Update(entity);
+    await _context.SaveChangesAsync();
+  }
+
+  public async Task DeleteAsync(Guid id)
+  {
+    var reservation = await _context.Reservations.FindAsync(id);
+    if (reservation != null)
+    {
+      _context.Reservations.Remove(reservation);
+      await _context.SaveChangesAsync();
+    }
+  }
+}
+

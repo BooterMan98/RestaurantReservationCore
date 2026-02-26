@@ -2,7 +2,7 @@ namespace RestaurantReservation.Db.Models;
 
 public class OrderItem
 {
-  public Guid OrderItemId { get; set; }
+  public Guid OrderItemId { get; set; } = Guid.NewGuid();
   public Guid MenuItemId { get; set; }
   public Guid OrderId { get; set; }
   public required int Quantity { get; set; }

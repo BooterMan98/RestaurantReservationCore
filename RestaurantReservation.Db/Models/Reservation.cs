@@ -4,7 +4,7 @@ namespace RestaurantReservation.Db.Models;
 
 public class Reservation
 {
-  public Guid ReservationId { get; set; }
+  public Guid ReservationId { get; set; } = Guid.NewGuid();
   public Guid CustomerId { get; set; }
   public Guid RestaurantId { get; set; }
   public Guid TableId { get; set; }
