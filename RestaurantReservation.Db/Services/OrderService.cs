@@ -40,6 +40,15 @@ public async Task CreateAsync(Order entity)
       await _context.SaveChangesAsync();
     }
   }
+
+
+  public async Task<decimal> CalculateAverageOrderAmount(Guid employeeId)
+  {
+    return await _context.Orders
+      .Where(o => o.EmployeeId == employeeId)
+      .Select(o=> o.TotalAmount)
+      .AverageAsync();
+  }
   
 }
 
