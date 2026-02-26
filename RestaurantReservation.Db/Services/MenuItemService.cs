@@ -39,5 +39,12 @@ public async Task CreateAsync(MenuItem entity)
       await _context.SaveChangesAsync();
     }
   }
+
+  public async Task<IEnumerable<MenuItem>> ListOrderedMenuItems(Guid reservationId)
+  {
+    return await _context.MenuItems
+      .Where(mi => mi.OrderItems != null && mi.OrderItems.Any(oi => oi.Order != null && oi.Order.ReservationId == reservationId) )
+      .ToListAsync();
+  }
 }
 
