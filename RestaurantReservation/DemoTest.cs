@@ -113,6 +113,8 @@ public class DemoTest
 
     // Entities Creation
 
+    Console.WriteLine("Running Creation tests...");
+
     await restaurantService.CreateAsync(restaurant);
     await printRestaurantResults(restaurant.RestaurantId);
 
@@ -139,6 +141,9 @@ public class DemoTest
 
   
     // entities update
+
+    Console.WriteLine("Running Update tests...");
+
     restaurant.Name = "Small Tony";
     customer.FirstName = "Caesar";
     employee.FirstName = "Arthur";
@@ -174,6 +179,8 @@ public class DemoTest
 
 
     // entities deletion
+
+    Console.WriteLine("Running Deletion tests...");
 
     await orderItemService.DeleteAsync(orderItem.OrderItemId);
     await printOrderItemResults(orderItem.OrderItemId);
