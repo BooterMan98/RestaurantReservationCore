@@ -40,5 +40,14 @@ public async Task CreateAsync(Reservation entity)
       await _context.SaveChangesAsync();
     }
   }
+  /// <summary>
+  /// Lists all reservations for a specific customer.
+  /// </summary>
+  /// <param name="customerId"></param>
+  /// <returns></returns>
+  public async Task<IEnumerable<Reservation>> GetReservationsByCustomer(Guid customerId)
+  {
+    return await _context.Reservations.Where(r => r.CustomerId == customerId).ToListAsync();
+  }
 }
 
