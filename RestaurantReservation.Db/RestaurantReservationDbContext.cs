@@ -18,6 +18,7 @@ public class RestaurantReservationContext: DbContext
 
   public DbSet<ReservationDetail> ReservationDetails { get; set; }
 
+  public Decimal GetTotalAmountOfRestaurant(Guid restaurantId) => throw new NotSupportedException();
   public SeedData InitialData { get; init; } = new ();
 
   protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -43,6 +44,10 @@ public class RestaurantReservationContext: DbContext
       .ToView("ReservationDetails")
       .HasNoKey();
 
+
+    modelBuilder.HasDbFunction(typeof(RestaurantReservationContext)
+      .GetMethod(nameof(GetTotalAmountOfRestaurant)))
+      .HasName("fn_TotalRevenue");
   }
 
 }

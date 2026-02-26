@@ -41,5 +41,11 @@ public async Task CreateAsync(Restaurant entity)
       await _context.SaveChangesAsync();
     }
   }
+
+  public async Task<decimal> GetTotalRevenueAsync(Guid restaurantId)
+  {
+
+    return await context.Restaurants.Select(_ => _context.GetTotalAmountOfRestaurant(restaurantId)).FirstOrDefaultAsync();
+  }
 }
 
