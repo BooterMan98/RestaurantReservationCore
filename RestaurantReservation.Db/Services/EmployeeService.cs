@@ -40,5 +40,14 @@ public async Task CreateAsync(Employee entity)
       await _context.SaveChangesAsync();
     }
   }
+
+  /// <summary>
+  /// Lists all employees with the position of "Manager".
+  /// </summary>
+  /// <returns></returns>
+  public async Task<IEnumerable<Employee>> ListManagers()
+  {
+    return await _context.Employees.Where(e => e.Position == "Manager").ToListAsync();
+  }
 }
 
