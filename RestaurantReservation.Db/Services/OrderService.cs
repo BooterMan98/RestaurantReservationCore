@@ -49,6 +49,15 @@ public async Task CreateAsync(Order entity)
       .Select(o=> o.TotalAmount)
       .AverageAsync();
   }
-  
+
+
+ public async Task<IEnumerable<Order>> ListOrdersAndMenuItems(Guid reservationId)
+  {
+    return await _context.Orders
+      .Where(o => o.ReservationId == reservationId)
+      .Include(o => o.OrderItems)
+        .ThenInclude(oi => oi.MenuItem)
+      .ToListAsync();
+  } 
 }
 
