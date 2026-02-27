@@ -1,5 +1,5 @@
 using RestaurantReservation.Db;
-using RestaurantReservation.Db.Services;
+using RestaurantReservation.Db.Repositories;
 
 namespace RestaurantReservation;
 
@@ -9,7 +9,7 @@ class ViewTest
   {
     Console.WriteLine("Testing ReservationDetails view...");
     using var context = new  RestaurantReservationContext();
-    var reservationService = new ReservationService(context);
+    var reservationService = new ReservationRepository(context);
     var reservationDetails = await reservationService.GetReservationDetailsForEmployee(Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2"));
 
     Console.WriteLine("Reservations for employee bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2:");

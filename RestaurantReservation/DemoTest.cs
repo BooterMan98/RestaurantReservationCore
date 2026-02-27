@@ -4,20 +4,20 @@ using Microsoft.VisualBasic;
 using RestaurantReservation.Db;
 using RestaurantReservation.Db.Interfaces;
 using RestaurantReservation.Db.Models;
-using RestaurantReservation.Db.Services;
+using RestaurantReservation.Db.Repositories;
 
 namespace RestaurantReservation;
 
 public class DemoTest
 {
-  private RestaurantService restaurantService;
-  private CustomerService  customerService;
-  private EmployeeService employeeService;
-  private  MenuItemService menuItemService;
-  private OrderItemService orderItemService;
-  private OrderService orderService;
-  private ReservationService reservationService;
-  private TableService tableService;
+  private RestaurantRepository restaurantService;
+  private CustomerRepository  customerService;
+  private EmployeeRepository employeeService;
+  private  MenuItemRepository menuItemService;
+  private OrderItemRepository orderItemService;
+  private OrderRepository orderService;
+  private ReservationRepository reservationService;
+  private TableRepository tableService;
 
   private Restaurant restaurant;
   private Customer customer;

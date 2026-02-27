@@ -3,9 +3,9 @@ using Microsoft.EntityFrameworkCore;
 using RestaurantReservation.Db.Interfaces;
 using RestaurantReservation.Db.Models;
 
-namespace RestaurantReservation.Db.Services;
+namespace RestaurantReservation.Db.Repositories;
 
-public class RestaurantService(RestaurantReservationContext context): IService<Restaurant>
+public class RestaurantRepository(RestaurantReservationContext context): IService<Restaurant>
 {
   private RestaurantReservationContext _context = context;
 

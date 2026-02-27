@@ -1,5 +1,5 @@
 using RestaurantReservation.Db;
-using RestaurantReservation.Db.Services;
+using RestaurantReservation.Db.Repositories;
 
 namespace RestaurantReservation;
 
@@ -9,7 +9,7 @@ class StoredProceduresTest
   {
     Console.WriteLine("Testing TotalRevenue function...");
     using var context = new RestaurantReservationContext();
-    var customerService = new CustomerService(context);
+    var customerService = new CustomerRepository(context);
     var customersWithBigParties = await customerService.GetCustomersWithBigParties(3);
     
     Console.WriteLine("Customers with parties of 3 or more:");

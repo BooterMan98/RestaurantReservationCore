@@ -1,17 +1,17 @@
 using RestaurantReservation.Db;
-using RestaurantReservation.Db.Services;
+using RestaurantReservation.Db.Repositories;
 
 namespace RestaurantReservation;
 
 public class MethodTest
 {
 
-  private EmployeeService _employeeService;
-  private ReservationService _reservationService;
-  private MenuItemService _menuItemService;
-  private OrderService _orderService1;
+  private EmployeeRepository _employeeService;
+  private ReservationRepository _reservationService;
+  private MenuItemRepository _menuItemService;
+  private OrderRepository _orderService1;
 
-  private OrderService _orderService2;
+  private OrderRepository _orderService2;
 
   public MethodTest()
   {
