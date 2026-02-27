@@ -6,8 +6,10 @@ var crudTests = new DemoTest(new ());
 var methodTests = new MethodTest();
 var viewTests = new ViewTest();
 var functionTests = new FunctionTest();
+var storedProcedureTests = new StoredProceduresTest();
 
 await crudTests.Test();
 await methodTests.Test();
 await viewTests.Test();
 await functionTests.Test();
+await storedProcedureTests.Test();

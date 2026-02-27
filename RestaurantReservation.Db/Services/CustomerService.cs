@@ -39,5 +39,10 @@ public class CustomerService(RestaurantReservationContext context): IService<Cus
       await _context.SaveChangesAsync();
     }
   }
+
+  public async Task<IEnumerable<Customer>> GetCustomersWithBigParties(int partySize)
+  {
+    return await _context.Customers.FromSqlInterpolated($"sp_CustomersWithBigParties {partySize}").ToListAsync();
+  }
 }
 
